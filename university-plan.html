@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学规划攻略 — 四年不迷茫</title>
+<style>
+  /* ========== Reset & Base ========== */
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; font-size:16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #1a1a2e; background: #f8f9fc; line-height:1.7; overflow-x:hidden;
+  }
+  a { color:inherit; text-decoration:none; }
+  ul { list-style:none; }
+
+  /* ========== Navigation ========== */
+  .navbar {
+    position:fixed; top:0; left:0; width:100%; z-index:1000;
+    background: rgba(255,255,255,0.85); backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+  }
+  .navbar.scrolled { box-shadow:0 2px 20px rgba(0,0,0,0.08); }
+  .nav-inner {
+    max-width:1200px; margin:0 auto; display:flex; align-items:center;
+    justify-content:space-between; padding:0 24px; height:60px;
+  }
+  .nav-logo { font-size:1.25rem; font-weight:800; color:#4361ee; letter-spacing:-0.5px; }
+  .nav-logo span { color:#f72585; }
+  .nav-links { display:flex; gap:8px; }
+  .nav-links a {
+    padding:6px 14px; border-radius:8px; font-size:0.875rem; font-weight:500;
+    color:#555; transition:all 0.25s;
+  }
+  .nav-links a:hover, .nav-links a.active { background:#4361ee; color:#fff; }
+  .nav-toggle { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#333; }
+
+  /* ========== Hero ========== */
+  .hero {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 40%, #7209b7 70%, #f72585 100%);
+    position:relative; overflow:hidden; padding:80px 24px 60px;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-50%; right:-20%; width:800px; height:800px;
+    background:radial-gradient(circle, rgba(247,37,133,0.3) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:-30%; left:-10%; width:600px; height:600px;
+    background:radial-gradient(circle, rgba(67,97,238,0.3) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .hero-content { text-align:center; position:relative; z-index:2; max-width:800px; }
+  .hero-badge {
+    display:inline-block; background:rgba(255,255,255,0.15); color:#fff;
+    padding:6px 18px; border-radius:20px; font-size:0.85rem; margin-bottom:24px;
+    backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    font-size:clamp(2.2rem, 6vw, 3.8rem); font-weight:900; color:#fff;
+    line-height:1.2; margin-bottom:20px; letter-spacing:-1px;
+  }
+  .hero h1 em { font-style:normal; color:#ffd166; }
+  .hero p { font-size:1.15rem; color:rgba(255,255,255,0.85); max-width:560px; margin:0 auto 36px; }
+  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn {
+    padding:14px 32px; border-radius:12px; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s; border:none; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary { background:#ffd166; color:#1a1a2e; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,209,102,0.4); }
+  .btn-outline { background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.5); }
+  .btn-outline:hover { background:rgba(255,255,255,0.1); border-color:#fff; }
+
+  .hero-stats {
+    display:flex; gap:40px; justify-content:center; margin-top:48px;
+    padding-top:32px; border-top:1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stat { text-align:center; }
+  .hero-stat strong { display:block; font-size:1.8rem; color:#ffd166; font-weight:800; }
+  .hero-stat span { font-size:0.85rem; color:rgba(255,255,255,0.7); }
+
+  /* ========== Section Common ========== */
+  .section { padding:80px 24px; }
+  .section-inner { max-width:1100px; margin:0 auto; }
+  .section-tag {
+    display:inline-block; background:linear-gradient(135deg,#4361ee,#7209b7);
+    color:#fff; padding:4px 14px; border-radius:6px; font-size:0.8rem;
+    font-weight:600; margin-bottom:12px;
+  }
+  .section-title {
+    font-size:clamp(1.6rem,4vw,2.4rem); font-weight:800; margin-bottom:12px;
+    letter-spacing:-0.5px; line-height:1.3;
+  }
+  .section-desc { color:#666; font-size:1rem; max-width:600px; margin-bottom:40px; }
+
+  /* ========== Path Selector ========== */
+  .path-section { background:#fff; }
+  .path-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .path-card {
+    border:2px solid #eee; border-radius:16px; padding:28px 24px; cursor:pointer;
+    transition:all 0.3s; position:relative; overflow:hidden;
+  }
+  .path-card::before {
+    content:''; position:absolute; top:0; left:0; width:100%; height:4px;
+    background:var(--accent); transition:height 0.3s;
+  }
+  .path-card:hover { border-color:var(--accent); transform:translateY(-4px);
+    box-shadow:0 12px 32px rgba(0,0,0,0.08);
+  }
+  .path-card:hover::before { height:6px; }
+  .path-card.active { border-color:var(--accent); background:var(--bg-light); }
+  .path-card.active::before { height:6px; }
+  .path-icon { font-size:2.2rem; margin-bottom:12px; }
+  .path-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:6px; }
+  .path-card p { font-size:0.875rem; color:#888; line-height:1.6; }
+  .path-tag {
+    display:inline-block; background:var(--accent); color:#fff;
+    padding:2px 10px; border-radius:4px; font-size:0.75rem; margin-top:12px;
+  }
+
+  :root {
+    --c-baoyan: #4361ee; --c-kaoyan: #f72585; --c-liuxue: #7209b7; --c-jiuye: #06d6a0; --c-kaogong: #e65100;
+  }
+  .path-card[data-path="baoyan"] { --accent:var(--c-baoyan); --bg-light:rgba(67,97,238,0.06); }
+  .path-card[data-path="kaoyan"] { --accent:var(--c-kaoyan); --bg-light:rgba(247,37,133,0.06); }
+  .path-card[data-path="liuxue"] { --accent:var(--c-liuxue); --bg-light:rgba(114,9,183,0.06); }
+  .path-card[data-path="jiuye"]  { --accent:var(--c-jiuye); --bg-light:rgba(6,214,160,0.06); }
+  .path-card[data-path="kaogong"] { --accent:var(--c-kaogong); --bg-light:rgba(230,81,0,0.06); }
+
+  /* ========== Timeline ========== */
+  .timeline-section { background:linear-gradient(180deg,#f8f9fc 0%,#fff 100%); }
+  .timeline-tabs { display:flex; gap:8px; margin-bottom:32px; flex-wrap:wrap; }
+  .timeline-tab {
+    padding:10px 24px; border-radius:10px; font-weight:600; font-size:0.95rem;
+    cursor:pointer; transition:all 0.25s; background:#eee; color:#666; border:none;
+  }
+  .timeline-tab:hover { background:#ddd; }
+  .timeline-tab.active { background:#4361ee; color:#fff; }
+
+  .timeline-panel { display:none; }
+  .timeline-panel.active { display:block; animation:fadeUp 0.4s ease; }
+
+  .year-header {
+    display:flex; align-items:center; gap:16px; margin-bottom:24px;
+  }
+  .year-badge {
+    width:72px; height:72px; border-radius:16px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; color:#fff; font-weight:800;
+    flex-shrink:0;
+  }
+  .year-badge.big { background:linear-gradient(135deg,#4361ee,#3a0ca3); }
+  .year-badge.soph { background:linear-gradient(135deg,#7209b7,#560bad); }
+  .year-badge.junior { background:linear-gradient(135deg,#f72585,#b5179e); }
+  .year-badge.senior { background:linear-gradient(135deg,#06d6a0,#0ead69); }
+  .year-badge .yr { font-size:1.4rem; line-height:1; }
+  .year-badge .label { font-size:0.7rem; font-weight:500; opacity:0.9; }
+  .year-title { font-size:1.4rem; font-weight:800; }
+  .year-subtitle { font-size:0.9rem; color:#888; }
+
+  .task-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .task-card {
+    background:#fff; border:1px solid #eee; border-radius:14px; padding:20px;
+    transition:all 0.3s; position:relative;
+  }
+  .task-card:hover { box-shadow:0 8px 24px rgba(0,0,0,0.06); transform:translateY(-2px); }
+  .task-card .task-cat {
+    display:inline-block; font-size:0.72rem; font-weight:600; padding:3px 10px;
+    border-radius:5px; margin-bottom:10px;
+  }
+  .cat-study { background:#e8f0fe; color:#4361ee; }
+  .cat-career { background:#fce4ec; color:#f72585; }
+  .cat-skill { background:#f3e5f5; color:#7209b7; }
+  .cat-life { background:#e0f7fa; color:#0097a7; }
+  .cat-exam { background:#fff3e0; color:#ef6c00; }
+  .cat-social { background:#e8f5e9; color:#2e7d32; }
+
+  .task-card h4 { font-size:1rem; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+  .task-card p { font-size:0.85rem; color:#777; line-height:1.6; }
+
+  .check-btn {
+    position:absolute; top:16px; right:16px; width:28px; height:28px;
+    border-radius:8px; border:2px solid #ddd; background:#fff; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:all 0.25s;
+    font-size:0.9rem; color:transparent;
+  }
+  .check-btn:hover { border-color:#4361ee; }
+  .check-btn.checked { background:#4361ee; border-color:#4361ee; color:#fff; }
+  .task-card.completed { opacity:0.6; }
+  .task-card.completed h4 { text-decoration:line-through; }
+
+  /* ========== Topics ========== */
+  .topics-section { background:#fff; }
+  .topics-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
+  .topic-card {
+    background:#f8f9fc; border-radius:16px; padding:28px; transition:all 0.3s;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .topic-card:hover { background:#fff; border-color:#4361ee; transform:translateY(-3px);
+    box-shadow:0 12px 32px rgba(67,97,238,0.1);
+  }
+  .topic-header { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .topic-icon {
+    width:48px; height:48px; border-radius:12px; display:flex; align-items:center;
+    justify-content:center; font-size:1.5rem; flex-shrink:0;
+  }
+  .topic-card h3 { font-size:1.1rem; font-weight:700; }
+  .topic-card .topic-desc { font-size:0.875rem; color:#777; line-height:1.7; margin-bottom:14px; }
+  .topic-tips { display:flex; flex-direction:column; gap:6px; }
+  .topic-tip {
+    display:flex; align-items:flex-start; gap:8px; font-size:0.82rem; color:#555;
+  }
+  .topic-tip::before { content:'✦'; color:#4361ee; font-size:0.7rem; margin-top:3px; flex-shrink:0; }
+
+  .topic-expand { display:none; margin-top:16px; padding-top:16px; border-top:1px solid #eee; }
+  .topic-card.expanded .topic-expand { display:block; animation:fadeUp 0.3s ease; }
+  .topic-expand h4 { font-size:0.9rem; font-weight:700; margin-bottom:8px; color:#4361ee; }
+  .topic-expand p { font-size:0.82rem; color:#666; line-height:1.7; }
+
+  /* ========== Checklist ========== */
+  .checklist-section { background:linear-gradient(135deg,#1a1a2e,#16213e); color:#fff; }
+  .checklist-section .section-tag { background:rgba(255,255,255,0.15); }
+  .checklist-section .section-title { color:#fff; }
+  .checklist-section .section-desc { color:rgba(255,255,255,0.6); }
+
+  .cl-progress { margin-bottom:32px; }
+  .cl-progress-bar { height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden; }
+  .cl-progress-fill { height:100%; background:linear-gradient(90deg,#4361ee,#f72585); border-radius:4px; transition:width 0.5s; width:0%; }
+  .cl-progress-text { font-size:0.85rem; color:rgba(255,255,255,0.6); margin-top:8px; }
+
+  .cl-semester { margin-bottom:28px; }
+  .cl-semester-title { font-size:1rem; font-weight:700; margin-bottom:12px; color:#ffd166; }
+  .cl-items { display:flex; flex-direction:column; gap:8px; }
+  .cl-item {
+    display:flex; align-items:center; gap:12px; padding:10px 16px;
+    background:rgba(255,255,255,0.05); border-radius:10px; cursor:pointer;
+    transition:all 0.25s; font-size:0.9rem;
+  }
+  .cl-item:hover { background:rgba(255,255,255,0.1); }
+  .cl-check {
+    width:22px; height:22px; border-radius:6px; border:2px solid rgba(255,255,255,0.3);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:all 0.25s; font-size:0.75rem; color:transparent;
+  }
+  .cl-item.checked .cl-check { background:#4361ee; border-color:#4361ee; color:#fff; }
+  .cl-item.checked .cl-text { text-decoration:line-through; opacity:0.5; }
+
+  /* ========== Pitfalls ========== */
+  .pitfalls-section { background:#fff; }
+  .pitfall-list { display:flex; flex-direction:column; gap:16px; }
+  .pitfall-item {
+    display:flex; gap:16px; padding:20px; background:#fff8f8; border-radius:14px;
+    border:1px solid #ffe0e0; transition:all 0.3s;
+  }
+  .pitfall-item:hover { transform:translateX(4px); box-shadow:0 4px 16px rgba(247,37,133,0.08); }
+  .pitfall-num {
+    width:36px; height:36px; border-radius:10px; background:#f72585; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800;
+    font-size:0.9rem; flex-shrink:0;
+  }
+  .pitfall-item h4 { font-size:0.95rem; font-weight:700; margin-bottom:4px; color:#c62828; }
+  .pitfall-item p { font-size:0.82rem; color:#888; line-height:1.6; }
+
+  /* ========== Resources ========== */
+  .resources-section { background:#f8f9fc; }
+  .res-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .res-card {
+    background:#fff; border-radius:14px; padding:22px; border:1px solid #eee;
+    transition:all 0.3s;
+  }
+  .res-card:hover { border-color:#4361ee; box-shadow:0 8px 24px rgba(67,97,238,0.08); }
+  .res-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+  .res-card p { font-size:0.82rem; color:#777; line-height:1.6; }
+  .res-tag { display:inline-block; background:#e8f0fe; color:#4361ee; padding:2px 8px;
+    border-radius:4px; font-size:0.72rem; font-weight:600; margin-top:10px; }
+
+  /* ========== Footer ========== */
+  .footer {
+    background:#1a1a2e; color:rgba(255,255,255,0.5); text-align:center;
+    padding:40px 24px; font-size:0.85rem;
+  }
+  .footer strong { color:#ffd166; }
+
+  /* ========== Animations ========== */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .animate-in { opacity:0; transform:translateY(24px); transition:all 0.6s ease; }
+  .animate-in.visible { opacity:1; transform:translateY(0); }
+
+  /* ========== Mobile Nav ========== */
+  .mobile-menu {
+    display:none; position:fixed; top:60px; left:0; width:100%; background:#fff;
+    padding:16px 24px; box-shadow:0 8px 24px rgba(0,0,0,0.1); z-index:999;
+    flex-direction:column; gap:8px;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    padding:12px 16px; border-radius:8px; font-weight:500; color:#333;
+  }
+  .mobile-menu a:hover { background:#f0f0f0; }
+
+  /* ========== Responsive ========== */
+  @media(max-width:768px) {
+    .nav-links { display:none; }
+    .nav-toggle { display:block; }
+    .hero-stats { gap:24px; flex-wrap:wrap; }
+    .task-grid { grid-template-columns:1fr; }
+    .topics-grid { grid-template-columns:1fr; }
+    .path-cards { grid-template-columns:1fr 1fr; }
+    .pitfall-item { flex-direction:column; }
+  }
+  @media(max-width:480px) {
+    .path-cards { grid-template-columns:1fr; }
+    .hero-btns { flex-direction:column; align-items:center; }
+    .timeline-tabs { overflow-x:auto; flex-wrap:nowrap; }
+    .timeline-tab { white-space:nowrap; }
+  }
+
+  /* ========== Scroll to top ========== */
+  .scroll-top {
+    position:fixed; bottom:24px; right:24px; width:44px; height:44px;
+    border-radius:12px; background:#4361ee; color:#fff; border:none;
+    font-size:1.2rem; cursor:pointer; display:none; align-items:center;
+    justify-content:center; z-index:100; box-shadow:0 4px 16px rgba(67,97,238,0.3);
+    transition:all 0.3s;
+  }
+  .scroll-top:hover { transform:translateY(-2px); }
+  .scroll-top.show { display:flex; }
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">大学规划<span>攻略</span></div>
+    <div class="nav-links">
+      <a href="#paths" class="active">路径选择</a>
+      <a href="#timeline">四年时间轴</a>
+      <a href="#topics">专题攻略</a>
+      <a href="#checklist">打卡清单</a>
+      <a href="#pitfalls">避坑指南</a>
+      <a href="#resources">资源推荐</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#paths">路径选择</a>
+  <a href="#timeline">四年时间轴</a>
+  <a href="#topics">专题攻略</a>
+  <a href="#checklist">打卡清单</a>
+  <a href="#pitfalls">避坑指南</a>
+  <a href="#resources">资源推荐</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎓 2026 全新版本</div>
+    <h1>大学四年，<em>不留遗憾</em></h1>
+    <p>从入学到毕业，一份覆盖学业、实习、考研、留学、考公、AI学习的完整行动指南。选择你的路径，规划每一步。</p>
+    <div class="hero-btns">
+      <a href="#paths" class="btn btn-primary">🚀 选择我的路径</a>
+      <a href="#timeline" class="btn btn-outline">📅 查看四年时间轴</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>50+</strong><span>核心任务</span></div>
+      <div class="hero-stat"><strong>9</strong><span>专题攻略</span></div>
+      <div class="hero-stat"><strong>5</strong><span>发展路径</span></div>
+      <div class="hero-stat"><strong>∞</strong><span>可能性</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Path Selector ===== -->
+<section class="section path-section" id="paths">
+  <div class="section-inner">
+    <div class="section-tag">🎯 路径选择</div>
+    <h2 class="section-title">你的目标是什么？</h2>
+    <p class="section-desc">不同目标，不同节奏。选择最适合你的发展路径，获取定制化建议。</p>
+    <div class="path-cards">
+      <div class="path-card" data-path="baoyan" onclick="selectPath(this)">
+        <div class="path-icon">🏛️</div>
+        <h3>保研推免</h3>
+        <p>GPA 为王，科研加持，竞赛加分。从大一开始就要稳扎稳打。</p>
+        <span class="path-tag">GPA 优先</span>
+      </div>
+      <div class="path-card" data-path="kaoyan" onclick="selectPath(this)">
+        <div class="path-icon">📚</div>
+        <h3>考研上岸</h3>
+        <p>择校择专业，备考节奏规划，初试复试全方位攻略。</p>
+        <span class="path-tag">备考为王</span>
+      </div>
+      <div class="path-card" data-path="liuxue" onclick="selectPath(this)">
+        <div class="path-icon">🌍</div>
+        <h3>留学深造</h3>
+        <p>语言成绩、科研经历、推荐信，海外申请全流程规划。</p>
+        <span class="path-tag">提前准备</span>
+      </div>
+      <div class="path-card" data-path="jiuye" onclick="selectPath(this)">
+        <div class="path-icon">💼</div>
+        <h3>直接就业</h3>
+        <p>实习积累、技能提升、秋招冲刺，打造最强求职竞争力。</p>
+        <span class="path-tag">实战驱动</span>
+      </div>
+      <div class="path-card" data-path="kaogong" onclick="selectPath(this)">
+        <div class="path-icon">🏢</div>
+        <h3>考公考编</h3>
+        <p>国考/省考/事业单位/银行校招，稳定上岸路线图。</p>
+        <span class="path-tag">编制优先</span>
+      </div>
+    </div>
+    <div id="pathAdvice" style="margin-top:28px; padding:20px; background:#f0f4ff; border-radius:14px; display:none;">
+      <h4 id="pathAdviceTitle" style="font-weight:700; margin-bottom:8px; color:#4361ee;"></h4>
+      <p id="pathAdviceText" style="font-size:0.9rem; color:#555; line-height:1.8;"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Timeline ===== -->
+<section class="section timeline-section" id="timeline">
+  <div class="section-inner">
+    <div class="section-tag">📅 四年时间轴</div>
+    <h2 class="section-title">每一步，都算数</h2>
+    <p class="section-desc">从大一到大四，每个阶段都有核心任务，覆盖五条发展路径。点击切换年级查看详细规划。</p>
+
+    <div class="timeline-tabs">
+      <button class="timeline-tab active" onclick="switchYear('year1',this)">大一</button>
+      <button class="timeline-tab" onclick="switchYear('year2',this)">大二</button>
+      <button class="timeline-tab" onclick="switchYear('year3',this)">大三</button>
+      <button class="timeline-tab" onclick="switchYear('year4',this)">大四</button>
+    </div>
+
+    <!-- 大一 -->
+    <div class="timeline-panel active" id="year1">
+      <div class="year-header">
+        <div class="year-badge big"><span class="yr">大1</span><span class="label">基础年</span></div>
+        <div><div class="year-title">大一 · 适应与奠基</div><div class="year-subtitle">关键词：探索、习惯、打基础</div></div>
+      </div>
+      <div class="task-grid">
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-study">学业</span><h4>🎓 稳住 GPA</h4><p>大一课程多为基础课，拿高分的性价比最高。目标：GPA 3.5+ / 专业前 30%。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-skill">技能</span><h4>📖 英语能力</h4><p>趁高考余热未消，大一通过四级。下学期冲刺六级。目标：六级 500+。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-life">生活</span><h4>⏰ 养成自律习惯</h4><p>制定作息时间表，固定学习时段。远离宿舍舒适区，图书馆才是你的战场。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-social">社交</span><h4>🤝 建立人脉圈</h4><p>加入 1-2 个高质量社团，认识学长学姐获取信息差。跟对导师很重要。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-study">学业</span><h4>🧭 了解专业方向</h4><p>研究本专业就业方向、考研方向。不确定就多旁听其他专业课程。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">规划</span><h4>🎯 确定大方向</h4><p>保研/考研/留学/就业——不需要精确，但要有倾向。不同方向，策略截然不同。</p></div>
+      </div>
+    </div>
+
+    <!-- 大二 -->
+    <div class="timeline-panel" id="year2">
+      <div class="year-header">
+        <div class="year-badge soph"><span class="yr">大2</span><span class="label">深耕年</span></div>
+        <div><div class="year-title">大二 · 深耕与探索</div><div class="year-subtitle">关键词：专业、竞赛、试水</div></div>
+      </div>
+      <div class="task-grid">
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-study">学业</span><h4>📚 深化专业学习</h4><p>专业课开始上难度，这是拉开差距的关键期。目标：专业排名稳中有升。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-study">学业</span><h4>🏆 参加学科竞赛</h4><p>数学建模、挑战杯、互联网+等。竞赛经历是保研/求职的重要加分项。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-skill">技能</span><h4>💻 掌握一项硬技能</h4><p>编程/设计/数据分析/写作——至少精通一项。这是未来的差异化竞争力。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">实习</span><h4>🏢 初级实习体验</h4><p>寒暑假可以尝试短期实习或见习，了解行业真实面貌，排除不想要的方向。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-exam">考证</span><h4>📄 规划证书路径</h4><p>计算机等级、行业资格证、驾照等。不要盲目考证，围绕目标选择性获取。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-social">社交</span><h4>🔬 接触科研</h4><p>联系导师进入实验室，或参与课题组。保研/留学都需要科研经历。</p></div>
+      </div>
+    </div>
+
+    <!-- 大三 -->
+    <div class="timeline-panel" id="year3">
+      <div class="year-header">
+        <div class="year-badge junior"><span class="yr">大3</span><span class="label">冲刺年</span></div>
+        <div><div class="year-title">大三 · 冲刺与聚焦</div><div class="year-subtitle">关键词：实习、考研、出成果</div></div>
+      </div>
+      <div class="task-grid">
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">实习</span><h4>💼 核心实习经历</h4><p>暑期实习是黄金期！大厂/头部公司实习经历是秋招最大筹码。3-6 月投递暑期实习。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-study">学业</span><h4>📝 科研成果产出</h4><p>发表论文、申请专利、完成项目——保研和留学都看结果，不只是参与。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-exam">考研</span><h4>📖 考研正式备考</h4><p>大三下学期开始正式备考。确定目标院校和专业，制定复习计划，基础阶段先行。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">留学</span><h4>🌍 留学申请准备</h4><p>刷托福/雅思/GRE，准备推荐信，整理科研经历。申请周期长，越早越好。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">求职</span><h4>📋 建立简历雏形</h4><p>整理所有项目、实习、竞赛经历。用 STAR 法则描述成果。简历是打磨出来的。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-skill">技能</span><h4>🔥 技能深度提升</h4><p>从前两年的"广撒网"转为"深挖井"。你的核心竞争力是什么？做到前 10%。</p></div>
+      </div>
+    </div>
+
+    <!-- 大四 -->
+    <div class="timeline-panel" id="year4">
+      <div class="year-header">
+        <div class="year-badge senior"><span class="yr">大4</span><span class="label">收获年</span></div>
+        <div><div class="year-title">大四 · 收获与启航</div><div class="year-subtitle">关键词：秋招、论文、新起点</div></div>
+      </div>
+      <div class="task-grid">
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">求职</span><h4>🎯 秋招全力冲刺</h4><p>9-11 月秋招黄金期。海投+精准投并行，每天保持投递节奏。面试要反复练。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-exam">考研</span><h4>✍️ 考研初试 & 复试</h4><p>12 月初试，次年 2-3 月复试。最后阶段查漏补缺，调整心态比刷题更重要。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-study">学业</span><h4>📑 毕业论文/设计</h4><p>选题要早，不要拖。跟导师保持密切沟通，提前准备答辩 PPT。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-life">生活</span><h4>🏠 离校规划</h4><p>签约三方协议、租房准备、入职材料。提前了解目标城市的生活成本和政策。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-social">社交</span><h4>🎓 珍惜校园时光</h4><p>跟好友拍毕业照、吃散伙饭。大学的人脉和回忆，是未来最宝贵的财富。</p></div>
+        <div class="task-card"><button class="check-btn" onclick="toggleCheck(this)">✓</button><span class="task-cat cat-career">求职</span><h4>🔄 春招补录</h4><p>秋招没拿到满意 offer？3-4 月还有春招。不要放弃，坚持到最后一刻。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Topics ===== -->
+<section class="section topics-section" id="topics">
+  <div class="section-inner">
+    <div class="section-tag">📖 专题攻略</div>
+    <h2 class="section-title">九大核心维度</h2>
+    <p class="section-desc">点击卡片展开详细攻略，每个维度都有实操建议。新增 AI 学习专题。</p>
+    <div class="topics-grid">
+      <!-- 学业 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#e8f0fe;">🎓</div>
+          <h3>学业规划</h3>
+        </div>
+        <p class="topic-desc">GPA 是硬通货，选课是技术活，挂科不是世界末日。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">选课前必看 RateMyProfessor / 校内评价</div>
+          <div class="topic-tip">核心课全力以赴，水课合理分配精力</div>
+          <div class="topic-tip">挂科第一时间了解补考/重修政策</div>
+        </div>
+        <div class="topic-expand">
+          <h4>GPA 策略详解</h4>
+          <p>大一课程基数大、权重高，是 GPA 的基础盘。专业课建议坐前排、多提问、多刷往年题。选修课选择给分好的老师（信息差就是竞争力）。如果不幸挂科，补考前务必找学长要复习资料，重修选给分宽松的老师。记住：GPA 是保研和留学的生命线，3.5 是一个重要的分水岭。</p>
+        </div>
+      </div>
+
+      <!-- 实习求职 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#fce4ec;">💼</div>
+          <h3>实习求职</h3>
+        </div>
+        <p class="topic-desc">实习是试错成本最低的职业探索，秋招是主战场。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">大二开始做短期实习/见习</div>
+          <div class="topic-tip">大三暑期实习是秋招的入场券</div>
+          <div class="topic-tip">简历用 STAR 法则：情境-任务-行动-结果</div>
+        </div>
+        <div class="topic-expand">
+          <h4>求职时间线</h4>
+          <p>3-5月：暑期实习投递 → 6-8月：暑期实习 → 9-11月：秋招（主战场）→ 12月：补录/复盘 → 次年3-4月：春招（补录）。关键认知：秋招比春招岗位多3倍，暑期实习转正率高达40%。提前一年准备简历，每学期至少更新一次。</p>
+        </div>
+      </div>
+
+      <!-- 考研 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#fff3e0;">📚</div>
+          <h3>考研攻略</h3>
+        </div>
+        <p class="topic-desc">选择比努力重要，信息差决定上岸概率。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">3月前确定院校和专业方向</div>
+          <div class="topic-tip">重视往年真题和报录比数据</div>
+          <div class="topic-tip">政治不要开始太早，9月足够</div>
+        </div>
+        <div class="topic-expand">
+          <h4>择校黄金法则</h4>
+          <p>一看报录比（>10:1 慎选），二看专业课压分情况（去知乎/贴吧查），三看保护一志愿还是喜欢收调剂。备考节奏：3-6月基础轮（数学+英语），7-8月强化轮，9-10月真题轮，11-12月冲刺+政治背诵。每天保证8小时有效学习时间，但不要超过12小时——疲劳战术适得其反。</p>
+        </div>
+      </div>
+
+      <!-- 留学 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#f3e5f5;">🌍</div>
+          <h3>留学申请</h3>
+        </div>
+        <p class="topic-desc">早规划、早出分、早申请，留学是一场信息战。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">大一确定目标国家/地区</div>
+          <div class="topic-tip">大二开始考语言，大三前出分</div>
+          <div class="topic-tip">科研和实习比 GPA 更能拉开差距</div>
+        </div>
+        <div class="topic-expand">
+          <h4>各国申请特点</h4>
+          <p>美国：综合评估，科研和实习并重，需要 GRE/GMAT。英国：院校 list + GPA 优先，部分专业可无语言申请。港新：先到先得，9月开放申请，早投优势大。澳洲：门槛相对友好，适合冲刺名校。关键：推荐信要提前半年跟导师沟通，文书不要套模板。</p>
+        </div>
+      </div>
+
+      <!-- 技能 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#e0f7fa;">⚡</div>
+          <h3>技能提升</h3>
+        </div>
+        <p class="topic-desc">硬技能是入场券，软技能是加速器。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">编程：Python 入门 → 项目实战</div>
+          <div class="topic-tip">PPT/Excel：职场必备，做到超越90%的人</div>
+          <div class="topic-tip">英语：听说读写，沉浸式学习最有效</div>
+        </div>
+        <div class="topic-expand">
+          <h4>T型技能策略</h4>
+          <p>横向：通识能力（沟通、写作、逻辑、英语）。纵向：专业能力（至少一项做到前10%）。推荐路径：大一学 Python（编程思维）+ 英语（沉浸式输入），大二学数据分析/设计/视频剪辑（根据专业选），大三在一个方向深入到能做项目的程度。工具推荐：Notion 管理知识、GitHub 展示项目、Figma 设计。</p>
+        </div>
+      </div>
+
+      <!-- 人脉 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#e8f5e9;">🤝</div>
+          <h3>人脉社交</h3>
+        </div>
+        <p class="topic-desc">你认识谁，决定了你能知道什么、做到什么。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">学长学姐是最好的信息源</div>
+          <div class="topic-tip">导师关系决定科研和推荐信</div>
+          <div class="topic-tip">校友网络是隐形求职渠道</div>
+        </div>
+        <div class="topic-expand">
+          <h4>社交策略</h4>
+          <p>不要无效社交（聚餐 100 次不如深度交流 5 次）。核心原则：先提供价值，再寻求帮助。主动帮学长做事 → 获得内推机会；主动帮导师打杂 → 获得科研入场券。LinkedIn/脉脉：大一开始经营职业社交档案，加入行业群组。每年至少认识 3 个能给你指路的"过来人"。</p>
+        </div>
+      </div>
+
+      <!-- 财务 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#fff8e1;">💰</div>
+          <h3>财务管理</h3>
+        </div>
+        <p class="topic-desc">大学是培养财商的最佳时期，别等到毕业才后悔。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">每月固定存一笔钱（哪怕100元）</div>
+          <div class="topic-tip">奖学金 > 兼职 > 花呗</div>
+          <div class="topic-tip">学会记账，知道钱花在哪里</div>
+        </div>
+        <div class="topic-expand">
+          <h4>大学理财要点</h4>
+          <p>收入优先级：奖学金（国家级8000/年、校级不等）> 家教/技能变现 > 体力兼职。支出控制：用记账APP追踪消费，区分"需要"和"想要"。不要碰网贷/校园贷，信用卡能不用就不用。奖学金攻略：国奖看GPA+竞赛，校奖看综合排名，助学金看家庭情况。提前了解申请条件和截止日期。</p>
+        </div>
+      </div>
+
+      <!-- AI学习 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#e3f2fd;">🤖</div>
+          <h3>AI学习</h3>
+        </div>
+        <p class="topic-desc">AI 时代必备技能，prompt工程、AI工具、模型思维，一个都不能少。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">掌握 ChatGPT / Kimi / 通义等 AI 助手的高效使用</div>
+          <div class="topic-tip">学习 Prompt 工程：提问方式决定答案质量</div>
+          <div class="topic-tip">结合专业探索 AI 应用场景（AI + 本专业）</div>
+        </div>
+        <div class="topic-expand">
+          <h4>AI 时代学习指南</h4>
+          <p>AI 不是来替代你的，是来放大你的。关键不是"学AI"，而是"用AI学你本专业的东西"。推荐学习路径：大一掌握 AI 助手使用方法（写文案、润色、翻译、代码辅助），大二学习 Prompt 工程和 AI 工具链（Midjourney、Stable Diffusion、Copilot），大三结合专业做 AI 应用项目（如用 AI 分析数据、用 AI 写报告、用 AI 生成代码框架）。对于所有专业：会用 AI 的人效率是不会用 AI 的人的 3-5 倍，这是当下最值得的投资。</p>
+        </div>
+      </div>
+
+      <!-- 心理健康 -->
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#f3e5f5;">🧘</div>
+          <h3>心理健康</h3>
+        </div>
+        <p class="topic-desc">迷茫是常态，焦虑不丢人，求助是勇敢。</p>
+        <div class="topic-tips">
+          <div class="topic-tip">迷茫期：允许自己探索，不要急于定论</div>
+          <div class="topic-tip">焦虑时：运动+倾诉+具体化问题</div>
+          <div class="topic-tip">校心理咨询中心是免费资源</div>
+        </div>
+        <div class="topic-expand">
+          <h4>常见心理挑战</h4>
+          <p>同辈压力：看到同学拿offer就焦虑 → 专注自己的节奏，减少社交媒体比较。专业迷茫：不喜欢现在的专业 → 大一转专业 / 辅修 / 跨考 / 自学新方向，路径很多。孤独感：大学人际比高中松散 → 主动加入兴趣社群，深度关系比广度重要。记住：学校的心理咨询是免费且保密的，不要等到撑不住才去。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Checklist ===== -->
+<section class="section checklist-section" id="checklist">
+  <div class="section-inner">
+    <div class="section-tag">✅ 打卡清单</div>
+    <h2 class="section-title">一步步，标记你的进度</h2>
+    <p class="section-desc">点击完成每项任务，数据保存在浏览器本地，下次打开不会丢失。</p>
+
+    <div class="cl-progress">
+      <div class="cl-progress-bar"><div class="cl-progress-fill" id="clProgressFill"></div></div>
+      <div class="cl-progress-text" id="clProgressText">已完成 0 / 24 项</div>
+    </div>
+
+    <div class="cl-semester">
+      <div class="cl-semester-title">🍂 大一上学期</div>
+      <div class="cl-items">
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">制定学期目标和学习计划</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">通过英语四级考试</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">加入一个有价值的社团/组织</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">跟 3 位学长学姐交流取经</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">读完 3 本专业相关书籍</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">养成固定的自习习惯</span></div>
+      </div>
+    </div>
+
+    <div class="cl-semester">
+      <div class="cl-semester-title">🌸 大一下学期</div>
+      <div class="cl-items">
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">冲刺英语六级 500+</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">GPA 维持在 3.5+ / 专业前 30%</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">确定大致发展方向（保研/考研/留学/就业）</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">尝试一个初级项目/比赛</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">学会一个效率工具（Notion/Git等）</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">暑假完成第一次实习/见习</span></div>
+      </div>
+    </div>
+
+    <div class="cl-semester">
+      <div class="cl-semester-title">🍂 大二上学期</div>
+      <div class="cl-items">
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">参加至少一个学科竞赛</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">掌握一项硬技能（编程/设计/数据分析）</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">联系导师进入实验室/课题组</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">考取一个有价值的证书</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">建立个人知识管理系统</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">完成一份简历初稿</span></div>
+      </div>
+    </div>
+
+    <div class="cl-semester">
+      <div class="cl-semester-title">🌸 大二下学期</div>
+      <div class="cl-items">
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">竞赛取得成果（获奖/论文/专利）</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">获得一段有内容的实习经历</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">明确细分方向（选哪个赛道/岗位/专业）</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">语言成绩达标（留学方向）</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">运营一个作品集/个人品牌</span></div>
+        <div class="cl-item" onclick="toggleClItem(this)"><div class="cl-check">✓</div><span class="cl-text">暑期实习投递并拿到 offer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pitfalls ===== -->
+<section class="section pitfalls-section" id="pitfalls">
+  <div class="section-inner">
+    <div class="section-tag">⚠️ 避坑指南</div>
+    <h2 class="section-title">过来人的血泪教训</h2>
+    <p class="section-desc">这些坑，每年都有人踩。希望你不会是下一个。</p>
+    <div class="pitfall-list">
+      <div class="pitfall-item"><div class="pitfall-num">1</div><div><h4>大一放松 GPA，后面追不回来</h4><p>大一课程基数大，GPA 掉了后面很难拉。很多同学到大三才发现保研线差 0.1，悔之晚矣。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">2</div><div><h4>什么社团都加，什么课都选</h4><p>精力分散 = 什么都做不好。大一加 2 个社团最多，选课看给分不看兴趣是大忌——但也有策略。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">3</div><div><h4>等到大四才开始做简历</h4><p>简历不是写出来的，是经历堆出来的。大二就应该开始积累，每学期更新一次。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">4</div><div><h4>只埋头学习，不抬头看路</h4><p>信息差是最大的坑。不跟学长交流、不了解行业动态、不关注招聘信息，到毕业才发现来不及。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">5</div><div><h4>考研不研究报录比就硬冲</h4><p>热门院校热门专业报录比可能 30:1，不是努力就能上岸。择校 = 一半的努力。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">6</div><div><h4>沉迷兼职赚钱，忽视长期积累</h4><p>发传单 15 元/时 vs 学一个技能未来 150 元/时。大学的时间应该投资未来，不是折现当下。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">7</div><div><h4>宿舍 = 舒适区，待久了废了</h4><p>图书馆、实验室、自习室——在哪里学习比学多久更重要。宿舍只适合睡觉和社交。</p></div></div>
+      <div class="pitfall-item"><div class="pitfall-num">8</div><div><h4>跟风考研，不知道自己要什么</h4><p>考研不是避风港。如果不确定为什么考，先去实习或工作半年。带着目的考研，比逃避式考研成功率高 5 倍。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Resources ===== -->
+<section class="section resources-section" id="resources">
+  <div class="section-inner">
+    <div class="section-tag">🛠️ 资源推荐</div>
+    <h2 class="section-title">好工具，事半功倍</h2>
+    <p class="section-desc">精选实用工具和平台，覆盖学习、求职、考研、留学全流程。</p>
+    <div class="res-grid">
+      <div class="res-card"><h4>📝 Notion</h4><p>全能知识管理工具，笔记+任务+数据库。大学四年用它管理一切。</p><span class="res-tag">效率工具</span></div>
+      <div class="res-card"><h4>🤖 ChatGPT / Kimi</h4><p>AI 助手标杆产品，覆盖文案、代码、翻译、分析等场景。是所有专业的效率倍增器。</p><span class="res-tag">AI 工具</span></div>
+      <div class="res-card"><h4">💻 GitHub</h4><p>代码托管+作品集展示。CS/技术方向必备，简历上的加分项目。</p><span class="res-tag">技术平台</span></div>
+      <div class="res-card"><h4>📊 牛客网</h4><p>笔试/面试真题库，互联网求职必备。刷题+面经+内推一站式。</p><span class="res-tag">求职平台</span></div>
+      <div class="res-card"><h4>🎓 中国大学 MOOC</h4><p>免费名校课程，弥补本校课程不足。考研/补课/自学都好用。</p><span class="res-tag">学习平台</span></div>
+      <div class="res-card"><h4>📖 考研帮</h4><p>院校信息、报录比、真题、经验贴。考研人的第一站。</p><span class="res-tag">考研必备</span></div>
+      <div class="res-card"><h4>🌍 一亩三分地</h4><p>留学申请经验分享，选校定位，Offer 汇总。北美申请首选社区。</p><span class="res-tag">留学社区</span></div>
+      <div class="res-card"><h4>💼 实习僧</h4><p>专注实习岗位的招聘平台，大学生找实习第一选择。</p><span class="res-tag">实习招聘</span></div>
+      <div class="res-card"><h4>🧠 Anki</h4><p>科学记忆卡片工具，利用间隔重复法高效背诵。考研/考证/语言学习神器。</p><span class="res-tag">学习工具</span></div>
+      <div class="res-card"><h4>🎨 Midjourney / Stable Diffusion</h4><p>AI 图像生成工具，设计师和创意工作者的新利器。零基础也能出高质量视觉作品。</p><span class="res-tag">AI 创作</span></div>
+      <div class="res-card"><h4>📊 通义千问 / 秘塔搜索</h4><p>国产 AI 助手 + AI 搜索工具，支持联网搜索，适合信息检索、报告撰写、知识整理。</p><span class="res-tag">AI 工具</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <p>🎓 <strong>大学规划攻略</strong> — 四年不迷茫，每步都有光</p>
+  <p style="margin-top:8px;">用心规划，勇敢前行。祝你大学四年，收获满满 ✨</p>
+</footer>
+
+<!-- ===== Scroll to Top ===== -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ===== Navigation =====
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 600);
+  // Active nav link
+  const sections = document.querySelectorAll('.section');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+navToggle.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  navToggle.textContent = mobileMenu.classList.contains('open') ? '✕' : '☰';
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    navToggle.textContent = '☰';
+  });
+});
+
+// ===== Path Selector =====
+const pathData = {
+  baoyan: {
+    title: '🏛️ 保研推免 — 定制建议',
+    text: '保研看的是三年综合排名。大一开始就要稳住GPA（目标专业前10%），大二进实验室发论文，大三冲竞赛拿国奖。夏令营（5-7月）是关键窗口，提前联系导师和学长了解各校政策。核心公式：GPA（50%）+ 科研（25%）+ 竞赛（15%）+ 综合素质（10%）= 保研竞争力。千万别在大一掉以轻心，0.1的GPA差距可能就是保研线。'
+  },
+  kaoyan: {
+    title: '📚 考研上岸 — 定制建议',
+    text: '大三上学期确定目标院校和专业（3月前），下学期正式进入备考节奏。择校三看：报录比、专业课压分情况、是否保护一志愿。备考节奏：3-6月基础轮（数学+英语为主），7-8月强化轮，9-10月真题轮，11-12月冲刺。每天8小时有效学习是底线，但别超过12小时。政治9月开始即可，最后两个月背诵性价比最高。记住：选择 > 努力，信息差决定上岸率。'
+  },
+  liuxue: {
+    title: '🌍 留学深造 — 定制建议',
+    text: '留学准备周期长，大一大二重心是GPA和语言成绩，大三出分+准备材料。语言建议：大二上考出托福/雅思首考，大三前刷到目标分数。科研经历比实习更重要（尤其美国），推荐信至少提前半年跟导师沟通。各国节奏不同：美国12月-1月截止，英国9月滚动开放（早投优势大），港新9-11月第一轮。申请文书不要套模板，体现你的独特性。'
+  },
+  jiuye: {
+    title: '💼 直接就业 — 定制建议',
+    text: '就业导向的核心是：实习经历 > 项目经验 > GPA。大二开始做初级实习，大三暑假必须拿到核心实习（大厂/头部公司优先）。秋招9月开启，8月就要开始投递和面试准备。简历用STAR法则描述经历，每学期至少更新一次。面试要刷题+模拟，LeetCode（技术岗）/ 行为面试（非技术岗）提前3个月准备。记住：暑期实习转正率高达40%，是最稳妥的秋招上岸路径。'
+  },
+  kaogong: {
+    title: '🏢 考公考编 — 定制建议',
+    text: '考公考编是"稳定优先"路线，需要早规划、长周期备考。大三上开始了解国考（11月）和省考（次年3月）的时间节点，以及事业单位、银行校招等不同赛道。行测和申论是核心，行测提分靠大量刷题，申论提分靠政府思维训练。建议每天保证4-6小时专项练习，坚持3个月以上。选岗很关键：避开三不限（不限专业、不限学历、不限户籍），优先选择限专业、限应届生的岗位，上岸率提升数倍。'
+  }
+};
+
+function selectPath(el) {
+  document.querySelectorAll('.path-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const path = el.dataset.path;
+  const advice = document.getElementById('pathAdvice');
+  advice.style.display = 'block';
+  document.getElementById('pathAdviceTitle').textContent = pathData[path].title;
+  document.getElementById('pathAdviceText').textContent = pathData[path].text;
+  advice.style.animation = 'none';
+  advice.offsetHeight;
+  advice.style.animation = 'fadeUp 0.4s ease';
+}
+
+// ===== Timeline Tabs =====
+function switchYear(yearId, btn) {
+  document.querySelectorAll('.timeline-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.timeline-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(yearId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== Check Buttons (Timeline) =====
+function toggleCheck(btn) {
+  btn.classList.toggle('checked');
+  btn.closest('.task-card').classList.toggle('completed');
+}
+
+// ===== Topic Expand =====
+function toggleTopic(card) {
+  card.classList.toggle('expanded');
+}
+
+// ===== Checklist with localStorage =====
+function initChecklist() {
+  const saved = JSON.parse(localStorage.getItem('cl_items') || '{}');
+  document.querySelectorAll('.cl-item').forEach((item, idx) => {
+    if (saved[idx]) {
+      item.classList.add('checked');
+    }
+  });
+  updateClProgress();
+}
+
+function toggleClItem(item) {
+  item.classList.toggle('checked');
+  const items = document.querySelectorAll('.cl-item');
+  const saved = {};
+  items.forEach((it, idx) => { if (it.classList.contains('checked')) saved[idx] = true; });
+  localStorage.setItem('cl_items', JSON.stringify(saved));
+  updateClProgress();
+}
+
+function updateClProgress() {
+  const total = document.querySelectorAll('.cl-item').length;
+  const done = document.querySelectorAll('.cl-item.checked').length;
+  const pct = total > 0 ? (done / total * 100) : 0;
+  document.getElementById('clProgressFill').style.width = pct + '%';
+  document.getElementById('clProgressText').textContent = `已完成 ${done} / ${total} 项`;
+}
+
+initChecklist();
+
+// ===== Scroll Animations =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.task-card, .topic-card, .pitfall-item, .res-card, .path-card').forEach(el => {
+  el.classList.add('animate-in');
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
